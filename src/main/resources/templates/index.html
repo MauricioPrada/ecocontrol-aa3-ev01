@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>EcoControl</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background:#f4f4f4;
+            margin:40px;
+        }
+
+        h1{
+            color:#0b7a3b;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            background:white;
+        }
+
+        th{
+            background:#0b7a3b;
+            color:white;
+            padding:12px;
+        }
+
+        td{
+            padding:10px;
+            text-align:center;
+            border:1px solid #ccc;
+        }
+
+        tr:nth-child(even){
+            background:#f2f2f2;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<h1>Sistema EcoControl</h1>
+
+<h3>Monitoreo de contaminación industrial</h3>
+
+<table>
+
+    <tr>
+        <th>ID</th>
+        <th>Planta</th>
+        <th>Contaminante</th>
+        <th>Valor</th>
+        <th>Estado</th>
+    </tr>
+
+    <tr th:each="m : ${mediciones}">
+        <td th:text="${m.id}"></td>
+        <td th:text="${m.planta}"></td>
+        <td th:text="${m.contaminante}"></td>
+        <td th:text="${m.valor}"></td>
+        <td th:text="${m.estado}"></td>
+    </tr>
+
+</table>
+
+</body>
+</html>
